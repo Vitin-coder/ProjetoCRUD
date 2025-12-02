@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Sistema de Usuários - Dashboard</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- CSS personalizado -->
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body class="d-flex">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar position-fixed">
+        <h3 class="text-center mb-4">Dashboard</h3>
+
+        <ul class="nav flex-column gap-2">
+            <li><a class="nav-link active" href="#"><i class="bi bi-speedometer2 me-2"></i>Visão Geral</a></li>
+            <li><a class="nav-link" href="#"><i class="bi bi-people me-2"></i>Usuários</a></li>
+            <li><a class="nav-link" href="#"><i class="bi bi-gear me-2"></i>Configurações</a></li>
+        </ul>
+    </aside>
+
+    <!-- CONTEÚDO -->
+    <main class="content-area">
+
+        <!-- NAVBAR -->
+        <nav class="navbar shadow-sm mb-4">
+            <span class="navbar-brand mb-0">Gerenciamento de Usuários</span>
+        </nav>
+
+        <!-- CARDS -->
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h6 class="text-muted">Total de Usuários</h6>
+                        <h2 id="totalUsuarios" class="text-primary fw-bold">0</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FORM -->
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">Cadastrar Usuário</div>
+            <div class="card-body">
+                <form id="formUsuario">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Nome:</label>
+                            <input type="text" id="nome" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Idade:</label>
+                            <input type="number" id="idade" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Email:</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary w-100">Adicionar Usuário</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- TABELA -->
+        <div class="card">
+            <div class="card-header bg-dark text-white">Lista de Usuários</div>
+            <div class="card-body table-wrapper">
+
+                <table class="table table-striped text-center align-middle">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Nome</th>
+                            <th>Idade</th>
+                            <th>Email</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelaUsuarios"></tbody>
+                </table>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- SCRIPT PRINCIPAL -->
+    <script>
+        const form = document.getElementById("formUsuario");
+        const tabela = document.getElementById("tabelaUsuarios");
+        const totalUsuarios = document.getElementById("totalUsuarios");
+
+        let usuarios = [];
+
+        form.addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            let nome = nomeInput.value.trim();
+            let idade = idadeInput.value;
+            let email = emailInput.value.trim();
+
+            if (!nome || !idade || !email) {
+                alert("Preencha todos os campos!");
+                return;
+            }
+
+            usuarios.push({ nome, idade, email });
+            atualizarTabela();
+            form.reset();
+        });
+
+        function atualizarTabela() {
+            tabela.innerHTML = "";
+            usuarios.forEach((user, index) => {
+                tabela.innerHTML += `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td>${user.nome}</td>
+                        <td>${user.idade}</td>
+                        <td>${user.email}</td>
+                        <td>
+                            <button class="btn btn-danger btn-sm" onclick="remover(${index})">Excluir</button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            totalUsuarios.innerText = usuarios.length;
+        }
+
+        function remover(i) {
+            usuarios.splice(i, 1);
+            atualizarTabela();
+        }
+    </script>
+
+</body>
+</html>
